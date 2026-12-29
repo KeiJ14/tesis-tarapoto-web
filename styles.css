@@ -284,4 +284,3 @@ h2 { margin-bottom: 0; font-size: clamp(38px, 4.5vw, 54px); line-height: 1.02; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-

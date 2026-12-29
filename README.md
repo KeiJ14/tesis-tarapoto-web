@@ -22,4 +22,3 @@ Abre `index.html` en un navegador. No requiere instalar dependencias ni configur
 - TikTok: https://www.tiktok.com/@tesistarapoto
 
 La información pública revisada ubica el perfil en Tarapoto, San Martín, menciona consultoría y comparte contenido relacionado con proyectos de tesis. El número de WhatsApp fue proporcionado para esta página. Precios, horarios, disponibilidad y alcance específico no se publican aquí; el asistente explica esa limitación y solo muestra el enlace de WhatsApp si la persona elige hablar con el equipo. El asistente funciona en la página y no envía las preguntas escritas por la persona a ningún servicio externo.
-

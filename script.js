@@ -260,4 +260,3 @@ chatBody?.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && chatPanel && !chatPanel.hidden) setChatOpen(false);
 });
-
