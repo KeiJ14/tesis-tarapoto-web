@@ -3,6 +3,84 @@ const whatsappLink = "https://wa.me/51924212705?text=Hola%2C%20estuve%20conversa
 const yearLabel = document.querySelector("#year");
 if (yearLabel) yearLabel.textContent = String(new Date().getFullYear());
 
+const carousel = document.querySelector("[data-carousel]");
+if (carousel) {
+  const slides = [...carousel.querySelectorAll(".carousel-slide")];
+  const dots = [...carousel.querySelectorAll("[data-carousel-go]")];
+  const pauseButton = carousel.querySelector("[data-carousel-pause]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeSlide = 0;
+  let isPlaying = !reducedMotion.matches;
+  let carouselTimer;
+
+  function showSlide(index) {
+    activeSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const isActive = slideIndex === activeSlide;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+    });
+    dots.forEach((dot, dotIndex) => {
+      const isActive = dotIndex === activeSlide;
+      dot.classList.toggle("is-active", isActive);
+      if (isActive) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+
+  function updateCarouselTimer() {
+    window.clearInterval(carouselTimer);
+    if (pauseButton) {
+      pauseButton.textContent = isPlaying ? "Ⅱ" : "▶";
+      pauseButton.setAttribute("aria-label", isPlaying ? "Pausar carrusel" : "Reanudar carrusel");
+    }
+    if (isPlaying && !carousel.matches(":hover") && !carousel.contains(document.activeElement) && !document.hidden) {
+      carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 5600);
+    }
+  }
+
+  carousel.querySelector("[data-carousel-prev]")?.addEventListener("click", () => {
+    showSlide(activeSlide - 1);
+    updateCarouselTimer();
+  });
+  carousel.querySelector("[data-carousel-next]")?.addEventListener("click", () => {
+    showSlide(activeSlide + 1);
+    updateCarouselTimer();
+  });
+  dots.forEach((dot, index) => dot.addEventListener("click", () => {
+    showSlide(index);
+    updateCarouselTimer();
+  }));
+  pauseButton?.addEventListener("click", () => {
+    isPlaying = !isPlaying;
+    updateCarouselTimer();
+  });
+  carousel.addEventListener("pointerenter", updateCarouselTimer);
+  carousel.addEventListener("pointerleave", updateCarouselTimer);
+  carousel.addEventListener("focusin", updateCarouselTimer);
+  carousel.addEventListener("focusout", (event) => {
+    if (!carousel.contains(event.relatedTarget)) updateCarouselTimer();
+  });
+  carousel.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showSlide(activeSlide - 1);
+      updateCarouselTimer();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showSlide(activeSlide + 1);
+      updateCarouselTimer();
+    }
+  });
+  document.addEventListener("visibilitychange", updateCarouselTimer);
+  reducedMotion.addEventListener?.("change", (event) => {
+    if (event.matches) isPlaying = false;
+    updateCarouselTimer();
+  });
+  showSlide(0);
+  updateCarouselTimer();
+}
+
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector("#main-nav");
 

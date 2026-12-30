@@ -10,8 +10,9 @@ Abre `index.html` en un navegador. No requiere instalar dependencias ni configur
 
 - `index.html`: contenido y estructura.
 - `styles.css`: diseño adaptable y estilos.
-- `script.js`: menú móvil y asistente conversacional informativo.
+- `script.js`: menú móvil, carrusel accesible y asistente conversacional informativo.
 - `tesis-tarapoto-logo.jpg`: logo original del perfil público.
+- `carousel-estudiante.jpg`, `carousel-asesoria.jpg` y `carousel-investigacion.jpg`: imágenes originales del carrusel.
 - `favicon.svg`: icono de pestaña en la paleta de la marca.
 
 ## Datos públicos consultados

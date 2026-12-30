@@ -60,23 +60,38 @@
           </div>
         </div>
 
-        <div class="hero-art" aria-label="Ilustración de un proyecto de tesis en tres etapas">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-sun"></div>
-          <div class="art-label"><span class="live-dot"></span> TU PROYECTO, EN MOVIMIENTO</div>
-          <div class="paper-card">
-            <div class="paper-topline"><span>ASESORÍA ACADÉMICA</span><span>TARAPOTO</span></div>
-            <img class="paper-logo" src="tesis-tarapoto-logo.jpg" alt="Tesis Tarapoto: Asesoría, Investigación y Desarrollo" />
-            <div class="paper-rule"></div>
-            <div class="paper-bottom"><span class="paper-star">✳</span><span>Encuentra tu siguiente paso</span></div>
+        <section class="hero-art carousel" id="hero-carousel" aria-label="Ideas para avanzar con tu proyecto académico" aria-roledescription="carrusel" tabindex="0" data-carousel>
+          <div class="carousel-slides">
+            <article class="carousel-slide is-active" aria-roledescription="diapositiva" aria-label="1 de 3">
+              <img src="carousel-estudiante.jpg" alt="Estudiante universitaria trabajando en su proyecto académico en una biblioteca" fetchpriority="high" />
+              <div class="carousel-shade"></div>
+              <div class="carousel-tag"><span class="live-dot"></span> TESIS TARAPOTO · SAN MARTÍN</div>
+              <div class="carousel-caption"><span>01 / IDEA</span><h2>Tu idea merece avanzar.</h2><p>Encuentra el siguiente paso para tu proyecto.</p></div>
+            </article>
+            <article class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 3" aria-hidden="true">
+              <img src="carousel-asesoria.jpg" alt="Estudiante y asesor conversando sobre un proyecto de investigación" loading="lazy" />
+              <div class="carousel-shade"></div>
+              <div class="carousel-tag"><span class="live-dot"></span> TESIS TARAPOTO · SAN MARTÍN</div>
+              <div class="carousel-caption"><span>02 / ENFOQUE</span><h2>Avanza con claridad.</h2><p>Una buena consulta empieza con preguntas.</p></div>
+            </article>
+            <article class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 3" aria-hidden="true">
+              <img src="carousel-investigacion.jpg" alt="Cuaderno de investigación junto a plantas tropicales de San Martín" loading="lazy" />
+              <div class="carousel-shade"></div>
+              <div class="carousel-tag"><span class="live-dot"></span> TESIS TARAPOTO · SAN MARTÍN</div>
+              <div class="carousel-caption"><span>03 / AVANCE</span><h2>Investiga con dirección.</h2><p>Organiza tus ideas, paso a paso.</p></div>
+            </article>
           </div>
-          <div class="step-chip chip-idea"><span>01</span> IDEA</div>
-          <div class="step-chip chip-focus"><span>02</span> ENFOQUE</div>
-          <div class="step-chip chip-progress"><span>03</span> AVANCE</div>
-          <span class="art-spark spark-one" aria-hidden="true">✳</span>
-          <span class="art-spark spark-two" aria-hidden="true">✦</span>
-        </div>
+          <div class="carousel-controls" aria-label="Controles del carrusel">
+            <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Diapositiva anterior">←</button>
+            <div class="carousel-dots" aria-label="Elegir diapositiva">
+              <button class="carousel-dot is-active" type="button" data-carousel-go="0" aria-label="Mostrar diapositiva 1" aria-current="true"></button>
+              <button class="carousel-dot" type="button" data-carousel-go="1" aria-label="Mostrar diapositiva 2"></button>
+              <button class="carousel-dot" type="button" data-carousel-go="2" aria-label="Mostrar diapositiva 3"></button>
+            </div>
+            <button class="carousel-arrow" type="button" data-carousel-next aria-label="Diapositiva siguiente">→</button>
+            <button class="carousel-pause" type="button" data-carousel-pause aria-label="Pausar carrusel">Ⅱ</button>
+          </div>
+        </section>
       </section>
 
       <section class="profile-strip" id="sobre" aria-labelledby="profile-title">
