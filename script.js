@@ -83,6 +83,40 @@ if (carousel) {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector("#main-nav");
+const navSectionLinks = [...(mainNav?.querySelectorAll('a[href^="#"]:not([data-open-chat])') || [])];
+
+function setCurrentNavSection(sectionId) {
+  navSectionLinks.forEach((link) => {
+    const isCurrent = link.hash === `#${sectionId}`;
+    link.classList.toggle("is-current", isCurrent);
+    if (isCurrent) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+if (navSectionLinks.length) {
+  const initialSection = window.location.hash.slice(1);
+  setCurrentNavSection(navSectionLinks.some((link) => link.hash === `#${initialSection}`) ? initialSection : "inicio");
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visibleSection = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visibleSection) setCurrentNavSection(visibleSection.target.id);
+    }, { rootMargin: "-18% 0px -62% 0px", threshold: [0, .2, .45] });
+
+    navSectionLinks.forEach((link) => {
+      const section = document.querySelector(link.hash);
+      if (section) sectionObserver.observe(section);
+    });
+  }
+
+  window.addEventListener("hashchange", () => {
+    const sectionId = window.location.hash.slice(1);
+    if (navSectionLinks.some((link) => link.hash === `#${sectionId}`)) setCurrentNavSection(sectionId);
+  });
+}
 
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
@@ -93,6 +127,7 @@ if (menuToggle && mainNav) {
 
   mainNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
+      if (!link.hasAttribute("data-open-chat") && link.hash) setCurrentNavSection(link.hash.slice(1));
       menuToggle.setAttribute("aria-expanded", "false");
       mainNav.classList.remove("is-open");
     });
